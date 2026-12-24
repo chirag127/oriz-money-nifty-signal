@@ -100,10 +100,10 @@ _Screener grid + signal light at [nifty.oriz.in](https://nifty.oriz.in)._
 pip install -e ".[dev]"
 python -m pytest -q
 nifty-signal --data data -v            # fetch + score + write + notify
-nifty-signal --no-notify --no-llm      # offline dry run (no network side-effects)
+nifty-signal --no-notify --no-llm      # still fetches public market/news data and writes snapshots
 
 # Web screener
-cd web
+cd site
 npm install
 npm run dev                            # local dev server
 npm run build                          # static build → dist/
@@ -116,9 +116,11 @@ npm run build                          # static build → dist/
 | Flag | Purpose |
 |---|---|
 | `--data DIR` | Data dir for JSON snapshots (default `data`) |
-| `--no-llm` | Skip g4f commentary (use template fallback) |
+| `--no-llm` | Disable all LLM providers, including sentiment; use local sentiment fallback. Market/news fetching still uses the network. |
 | `--no-notify` | Skip Telegram/ntfy sends |
 | `-v`, `--verbose` | Verbose logging |
+
+Snapshot files are replaced individually only after complete writes. Invalid existing daily history stops the snapshot update rather than discarding earlier records. These replacements are not a transaction across files or external notifications.
 
 ## Configuration
 

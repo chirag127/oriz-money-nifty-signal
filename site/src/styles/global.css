@@ -1,6 +1,5 @@
 @import '@chirag127/oriz-design/globals.css';
-@source '../../node_modules/@chirag127/oriz-shell/src';
-@source '../../node_modules/@chirag127/oriz-shell/dist';
+@import '@chirag127/oriz-shell/shell.css';
 
 /* Legacy variable aliases so the screener styles use the shared kit tokens. */
 :root {
@@ -29,7 +28,7 @@
   --f-analyst: #c74d94;
   --font-disp: var(--font-sans);
   --font-ui: var(--font-sans);
-  --r: 0.75rem;
+  --r: var(--radius);
 }
 .dark {
   --heat-hi: #f5b52e;
@@ -40,8 +39,7 @@
   --warn: #e0a92e;
   --bad: #f97066;
 }
-html { font-size: 18px; }
-body { font-family: var(--font-sans); line-height: 1.6; font-variant-numeric: tabular-nums; }
+body { line-height: 1.6; font-variant-numeric: tabular-nums; }
 code, kbd, samp, pre { font-family: var(--font-mono); }
 
 main h1 {
@@ -54,3 +52,16 @@ main h1 {
 .kicker { font-size: 0.8rem; color: var(--muted-foreground); }
 .sub { color: var(--muted-foreground); font-size: 1.05rem; max-width: 62ch; }
 .oriz-reading p, .oriz-reading li { max-width: 70ch; }
+main :where(h1, h2, h3, [role='heading']) { text-wrap: balance; }
+main :where(p, li) { overflow-wrap: anywhere; }
+main :where([id]) { scroll-margin-block-start: 1.5rem; }
+main :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--foreground);
+  outline-offset: 3px;
+}
+main :where(button, summary) { touch-action: manipulation; }
+@media (forced-colors: active) {
+  main :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
+    outline-color: Highlight;
+  }
+}

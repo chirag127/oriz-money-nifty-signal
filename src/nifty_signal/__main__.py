@@ -13,7 +13,7 @@ from .util import configure_logging, log
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="nifty_signal", description="Nifty market-timing signal")
     p.add_argument("--data", default="data", help="data dir for JSON snapshots")
-    p.add_argument("--no-llm", action="store_true", help="skip g4f commentary")
+    p.add_argument("--no-llm", action="store_true", help="disable LLM providers (market/news fetching still uses the network)")
     p.add_argument("--no-notify", action="store_true", help="skip Telegram/ntfy")
     p.add_argument("-v", "--verbose", action="store_true")
     args = p.parse_args(argv)

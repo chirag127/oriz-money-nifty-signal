@@ -2,7 +2,7 @@
 okf_version: "0.3"
 title: "oriz-money-nifty-signal knowledge"
 description: "Repository scope, commands, and navigation for oriz-money-nifty-signal within the ORIZ site family."
-license: AGPL-3.0-or-later
+license: MIT
 ---
 
 # oriz-money-nifty-signal knowledge

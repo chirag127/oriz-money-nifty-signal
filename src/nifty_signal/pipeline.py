@@ -11,6 +11,8 @@ from __future__ import annotations
 import gzip
 import json
 import logging
+import os
+import tempfile
 from pathlib import Path
 from typing import Any
 
@@ -79,12 +81,12 @@ def _news_sentiment_indicator(sent: Sentiment) -> Indicator:
     )
 
 
-def build_signal() -> tuple[Signal, list[str]]:
+def build_signal(with_llm: bool = True) -> tuple[Signal, list[str]]:
     indicators, errors = collect()
 
     # news + LLM sentiment (best-effort)
     headlines = fetch_headlines()
-    sent = analyse_sentiment(headlines)
+    sent = analyse_sentiment(headlines, with_llm=with_llm)
     if sent:
         indicators.append(_news_sentiment_indicator(sent))
 
@@ -100,6 +102,21 @@ def build_signal() -> tuple[Signal, list[str]]:
     return sig, errors
 
 
+def _write_atomic(path: Path, blob: bytes) -> None:
+    """Replace one complete file; failed writes leave the previous file intact."""
+    temporary = None
+    try:
+        with tempfile.NamedTemporaryFile(dir=path.parent, prefix=f".{path.name}.", suffix=".tmp", delete=False) as stream:
+            temporary = Path(stream.name)
+            stream.write(blob)
+            stream.flush()
+            os.fsync(stream.fileno())
+        temporary.replace(path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
 def write_snapshot(sig: Signal, errors: list[str], data_dir: Path, lowest_pe: list[dict] | None = None) -> None:
     """latest.json = current signal (+ lowest_pe list). history/<date>.json =
     append-only daily log (drives the sparkline). lowest_pe_nifty500.json =
@@ -107,29 +124,25 @@ def write_snapshot(sig: Signal, errors: list[str], data_dir: Path, lowest_pe: li
     data_dir.mkdir(parents=True, exist_ok=True)
     lowest_pe = lowest_pe or []
     payload = {**sig.to_dict(), "lowest_pe": lowest_pe, "errors": errors}
-    (data_dir / "latest.json").write_text(
-        json.dumps(payload, indent=2, ensure_ascii=False), encoding="utf-8"
-    )
-    if lowest_pe:
-        (data_dir / "lowest_pe_nifty500.json").write_text(
-            json.dumps({"ts": sig.ts, "stocks": lowest_pe}, indent=2, ensure_ascii=False),
-            encoding="utf-8",
-        )
-
     hist_dir = data_dir / "history"
     hist_dir.mkdir(exist_ok=True)
     day = sig.ts[:10] or "snapshot"
     hist_file = hist_dir / f"{day}.json"
     points: list[dict] = []
     if hist_file.exists():
-        try:
-            points = json.loads(hist_file.read_text(encoding="utf-8"))
-        except Exception:  # noqa: BLE001
-            points = []
+        points = json.loads(hist_file.read_text(encoding="utf-8"))
+        if not isinstance(points, list):
+            raise ValueError("snapshot history must be a JSON array")
     points.append(
         {"ts": sig.ts, "score": sig.verdict_score, "verdict": sig.verdict}
     )
-    hist_file.write_text(json.dumps(points, indent=2, ensure_ascii=False), encoding="utf-8")
+    # Validate and serialize every payload before replacing any existing file.
+    latest_blob = json.dumps(payload, indent=2, ensure_ascii=False).encode("utf-8")
+    history_blob = json.dumps(points, indent=2, ensure_ascii=False).encode("utf-8")
+    lowest_blob = json.dumps({"ts": sig.ts, "stocks": lowest_pe}, indent=2, ensure_ascii=False).encode("utf-8")
+    _write_atomic(data_dir / "latest.json", latest_blob)
+    _write_atomic(data_dir / "lowest_pe_nifty500.json", lowest_blob)
+    _write_atomic(hist_file, history_blob)
     log.info("wrote latest.json + history/%s.json (%d points)", day, len(points))
 
 
@@ -142,9 +155,10 @@ def write_metrics(metrics: dict, ts: str, data_dir: Path) -> None:
     data_dir.mkdir(parents=True, exist_ok=True)
     payload = {"ts": ts, **metrics}
     blob = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    (data_dir / "nifty_all_metrics.json").write_text(blob, encoding="utf-8")
-    with gzip.open(data_dir / "nifty_all_metrics.json.gz", "wt", encoding="utf-8") as f:
-        f.write(blob)
+    raw = blob.encode("utf-8")
+    compressed = gzip.compress(raw, mtime=0)
+    _write_atomic(data_dir / "nifty_all_metrics.json", raw)
+    _write_atomic(data_dir / "nifty_all_metrics.json.gz", compressed)
     log.info("wrote nifty_all_metrics.json (%d stocks, %d KB raw)",
              metrics.get("count", 0), len(blob) // 1024)
 
@@ -162,7 +176,7 @@ def run(
     with_llm: bool = True,
     with_notify: bool = True,
 ) -> Signal:
-    sig, errors = build_signal()
+    sig, errors = build_signal(with_llm=with_llm)
     log.info("verdict %s (score %.1f), %d indicators, %d errors",
              sig.verdict, sig.verdict_score, len(sig.indicators), len(errors))
 

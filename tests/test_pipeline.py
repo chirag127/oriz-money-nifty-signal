@@ -47,7 +47,7 @@ def _mmi_snapshot():
 def test_build_signal_monkeypatched(monkeypatch):
     monkeypatch.setattr("nifty_signal.pipeline.collect", lambda: (_inds(), []))
     monkeypatch.setattr("nifty_signal.pipeline.fetch_headlines", lambda: [])
-    monkeypatch.setattr("nifty_signal.pipeline.analyse_sentiment", lambda h: None)
+    monkeypatch.setattr("nifty_signal.pipeline.analyse_sentiment", lambda h, **kwargs: None)
     sig, errors = build_signal()
     assert sig.verdict in {"STRONG BUY", "ACCUMULATE", "HOLD-SIP-ONLY", "CAUTION"}
     assert 0 <= sig.verdict_score <= 100
@@ -79,6 +79,101 @@ def test_history_appends(tmp_path: Path):
     write_snapshot(_signal(), [], tmp_path)
     hist = json.loads((tmp_path / "history" / "2026-08-05.json").read_text(encoding="utf-8"))
     assert len(hist) == 2
+
+
+@pytest.mark.parametrize("disabled_by", ["flag", "environment"])
+def test_disabled_llm_never_calls_sentiment_provider(monkeypatch, tmp_path, disabled_by):
+    from nifty_signal import pipeline
+    from nifty_signal.llm import sentiment
+
+    monkeypatch.setattr(pipeline, "collect", lambda: (_inds(), []))
+    monkeypatch.setattr(pipeline, "fetch_headlines", lambda: [
+        {"title": "Synthetic market rally", "snippet": "Synthetic gains", "url": "https://example.invalid"}
+    ])
+    monkeypatch.setattr(pipeline, "_fetch_metrics", lambda: {})
+    monkeypatch.setattr(pipeline, "commentary", lambda sig: "local commentary")
+    calls = []
+    monkeypatch.setattr(sentiment, "_kilo", lambda prompt: calls.append(prompt))
+    if disabled_by == "environment":
+        monkeypatch.setenv("NIFTY_DISABLE_LLM", "1")
+    else:
+        monkeypatch.delenv("NIFTY_DISABLE_LLM", raising=False)
+
+    sig = pipeline.run(tmp_path, with_llm=disabled_by != "flag", with_notify=False)
+
+    assert calls == [], "Disabled LLM still disclosed headlines to the sentiment provider"
+    assert any(i.key == "news_sentiment" for i in sig.indicators)
+
+
+def test_corrupt_history_preserves_existing_snapshot(monkeypatch, tmp_path):
+    write_snapshot(_signal(), [], tmp_path)
+    latest = (tmp_path / "latest.json").read_bytes()
+    history = tmp_path / "history" / "2026-08-05.json"
+    history.write_text("{incomplete", encoding="utf-8")
+    changed = _signal()
+    changed.verdict = "CAUTION"
+    with pytest.raises(json.JSONDecodeError):
+        write_snapshot(changed, [], tmp_path)
+    assert history.read_text(encoding="utf-8") == "{incomplete"
+    assert (tmp_path / "latest.json").read_bytes() == latest
+
+
+def test_snapshot_write_failure_keeps_complete_latest(monkeypatch, tmp_path):
+    write_snapshot(_signal(), [], tmp_path)
+    latest = tmp_path / "latest.json"
+    original = latest.read_bytes()
+    real_open = Path.open
+
+    def failing_open(path, mode="r", *args, **kwargs):
+        if path == latest and "w" in mode:
+            with real_open(path, mode, *args, **kwargs) as stream:
+                stream.write("{")
+            raise OSError("synthetic interrupted write")
+        return real_open(path, mode, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", failing_open)
+    changed = _signal()
+    changed.verdict = "CAUTION"
+    try:
+        write_snapshot(changed, [], tmp_path)
+    except OSError:
+        assert latest.read_bytes() == original
+    else:
+        assert json.loads(latest.read_text(encoding="utf-8"))["verdict"] == "CAUTION"
+
+
+@pytest.mark.parametrize("failure", ["flush", "replace"])
+def test_atomic_snapshot_failure_preserves_files(monkeypatch, tmp_path, failure):
+    from nifty_signal import pipeline
+
+    write_snapshot(_signal(), [], tmp_path)
+    before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*.json")}
+
+    def fail(*args, **kwargs):
+        raise OSError("synthetic disk failure")
+
+    if failure == "flush":
+        monkeypatch.setattr(pipeline.os, "fsync", fail)
+    else:
+        monkeypatch.setattr(Path, "replace", fail)
+    changed = _signal()
+    changed.verdict = "CAUTION"
+    with pytest.raises(OSError, match="synthetic disk failure"):
+        write_snapshot(changed, [], tmp_path)
+    assert {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob("*.json")} == before
+    assert list(tmp_path.rglob("*.tmp")) == []
+
+
+def test_metrics_raw_and_compressed_match(tmp_path):
+    import gzip
+    from nifty_signal.pipeline import write_metrics
+
+    metrics = {"stocks": [{"symbol": "SYNTHETIC", "pe": 12}], "count": 1}
+    write_metrics(metrics, "2026-12-24T00:00:00Z", tmp_path)
+    raw = (tmp_path / "nifty_all_metrics.json").read_bytes()
+    assert gzip.decompress((tmp_path / "nifty_all_metrics.json.gz").read_bytes()) == raw
+    assert json.loads(raw)["stocks"] == metrics["stocks"]
+    assert list(tmp_path.glob("*.tmp")) == []
 
 
 # ---- combined message formatter ---------------------------------------------

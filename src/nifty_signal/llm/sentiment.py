@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import logging
+import os
 import re
 from typing import TypedDict
 
@@ -91,12 +92,11 @@ def _template_sentiment(headlines: list[Headline]) -> Sentiment:
     return Sentiment(sentiment="neutral", confidence=50, one_line="Mixed signals; SIP continues.")
 
 
-def analyse_sentiment(headlines: list[Headline]) -> Sentiment | None:
-    """Run LLM sentiment synthesis. None if no headlines; template fallback if LLM fails."""
+def analyse_sentiment(headlines: list[Headline], *, with_llm: bool = True) -> Sentiment | None:
+    """Use the local template when disabled; never contact the provider in that mode."""
     if not headlines:
         return None
-    prompt = _prompt(headlines)
-    raw = _kilo(prompt)
+    raw = _kilo(_prompt(headlines)) if with_llm and os.environ.get("NIFTY_DISABLE_LLM") != "1" else None
     if raw:
         parsed = _parse_sentiment(raw)
         if parsed:
