@@ -1,17 +1,17 @@
 {
   "verdict": "HOLD-SIP-ONLY",
-  "verdict_score": 41.0,
+  "verdict_score": 40.6,
   "rationale": "Fully valued — SIP only, hold lumpsum for a better entry.",
-  "ts": "2026-12-23T14:37:58+00:00",
+  "ts": "2026-12-24T14:37:49+00:00",
   "indicators": [
     {
       "key": "nifty500_pe",
       "label": "Nifty 500 PE (breadth)",
-      "value": 22.3,
+      "value": 22.1,
       "unit": "x",
       "zone": "fair",
-      "score": 64.1,
-      "detail": "vs 23.46 5-yr median",
+      "score": 65.7,
+      "detail": "vs 23.45 5-yr median",
       "source": "IndexPE",
       "as_of": "December 2026"
     },
@@ -29,18 +29,18 @@
     {
       "key": "mmi",
       "label": "Market Mood (MMI)",
-      "value": 53.83,
+      "value": 56.24,
       "unit": "",
       "zone": "Greed",
-      "score": 46.2,
+      "score": 43.8,
       "detail": "contrarian: fear = buy, greed = caution",
       "source": "Tickertape MMI",
-      "as_of": "2026-12-23T14:20:00.986Z"
+      "as_of": "2026-12-24T14:20:00.601Z"
     },
     {
       "key": "midcap_pe",
       "label": "Nifty Midcap 100 PE",
-      "value": 27.59,
+      "value": 27.33,
       "unit": "x",
       "zone": "fair",
       "score": null,
@@ -51,96 +51,107 @@
     {
       "key": "smallcap_pe",
       "label": "Nifty Smallcap 100 PE",
-      "value": 35.35,
+      "value": 35.19,
       "unit": "x",
       "zone": "frothy",
       "score": null,
-      "detail": "vs 29.08 5-yr median",
+      "detail": "vs 29.09 5-yr median",
       "source": "IndexPE",
       "as_of": "December 2026"
+    },
+    {
+      "key": "news_sentiment",
+      "label": "News sentiment",
+      "value": 62.0,
+      "unit": "",
+      "zone": "bullish",
+      "score": 40.7,
+      "detail": "Nifty valuation near long-run mean; stay invested, avoid timing extremes.",
+      "source": "kilo/ddgs",
+      "as_of": ""
     }
   ],
-  "summary": "Buy attractiveness is relatively low, suggesting a hold-the-line approach, with no compelling case for lumpsum additions, making SIP-only a suitable strategy for long-term investors.",
+  "summary": "Hold in a watchful stance, with a slight bias towards SIP-only, as market valuations remain above historical averages and habitually pre-peak sentiment.",
   "lowest_pe": [
     {
       "symbol": "PFC",
-      "pe": 3.85
+      "pe": 3.88
     },
     {
       "symbol": "RECLTD",
-      "pe": 4.49
+      "pe": 4.56
     },
     {
       "symbol": "HINDPETRO",
-      "pe": 4.63
-    },
-    {
-      "symbol": "IOC",
-      "pe": 4.87
+      "pe": 4.61
     },
     {
       "symbol": "BPCL",
-      "pe": 4.91
+      "pe": 4.87
+    },
+    {
+      "symbol": "IOC",
+      "pe": 4.9
     },
     {
       "symbol": "LICHSGFIN",
-      "pe": 5.2
+      "pe": 5.31
     },
     {
       "symbol": "CHENNPETRO",
-      "pe": 5.69
+      "pe": 5.63
     },
     {
       "symbol": "CANBK",
-      "pe": 5.7
+      "pe": 5.71
     },
     {
       "symbol": "GICRE",
-      "pe": 5.9
+      "pe": 5.86
     },
     {
       "symbol": "J&KBANK",
-      "pe": 6.36
+      "pe": 6.19
     },
     {
       "symbol": "CENTRALBK",
-      "pe": 6.4
+      "pe": 6.45
     },
     {
       "symbol": "ONGC",
-      "pe": 6.54
+      "pe": 6.57
     },
     {
       "symbol": "CHAMBLFERT",
-      "pe": 6.88
+      "pe": 6.85
     },
     {
       "symbol": "BANKINDIA",
-      "pe": 6.93
+      "pe": 7.02
     },
     {
       "symbol": "HUDCO",
-      "pe": 7.38
+      "pe": 7.29
     },
     {
       "symbol": "GESHIP",
-      "pe": 7.42
+      "pe": 7.51
     },
     {
-      "symbol": "BANKBARODA",
-      "pe": 7.56
-    },
-    {
-      "symbol": "UNIONBANK",
-      "pe": 7.61
-    },
-    {
-      "symbol": "NMDC",
-      "pe": 7.67
+      "symbol": "SCI",
+      "pe": 7.52
     },
     {
       "symbol": "COALINDIA",
-      "pe": 7.7
+      "pe": 7.58
+    },
+    {
+      "symbol": "BANKBARODA",
+      "pe": 7.68
+    },
+    {
+      "symbol": "NMDC",
+      "pe": 7.72
     }
   ],
   "errors": [
