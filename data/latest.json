@@ -1,16 +1,16 @@
 {
   "verdict": "HOLD-SIP-ONLY",
-  "verdict_score": 41.3,
+  "verdict_score": 42.5,
   "rationale": "Fully valued — SIP only, hold lumpsum for a better entry.",
-  "ts": "2026-12-25T14:29:54+00:00",
+  "ts": "2026-12-28T17:28:15+00:00",
   "indicators": [
     {
       "key": "nifty500_pe",
       "label": "Nifty 500 PE (breadth)",
-      "value": 22.1,
+      "value": 22.17,
       "unit": "x",
       "zone": "fair",
-      "score": 65.7,
+      "score": 65.1,
       "detail": "vs 23.45 5-yr median",
       "source": "IndexPE",
       "as_of": "December 2026"
@@ -29,18 +29,18 @@
     {
       "key": "mmi",
       "label": "Market Mood (MMI)",
-      "value": 56.24,
+      "value": 51.87,
       "unit": "",
       "zone": "Greed",
-      "score": 43.8,
+      "score": 48.1,
       "detail": "contrarian: fear = buy, greed = caution",
       "source": "Tickertape MMI",
-      "as_of": "2026-12-24T14:20:00.601Z"
+      "as_of": "2026-12-28T14:20:01.000Z"
     },
     {
       "key": "midcap_pe",
       "label": "Nifty Midcap 100 PE",
-      "value": 27.33,
+      "value": 27.43,
       "unit": "x",
       "zone": "fair",
       "score": null,
@@ -51,35 +51,35 @@
     {
       "key": "smallcap_pe",
       "label": "Nifty Smallcap 100 PE",
-      "value": 35.19,
+      "value": 35.05,
       "unit": "x",
       "zone": "frothy",
       "score": null,
-      "detail": "vs 29.09 5-yr median",
+      "detail": "vs 29.07 5-yr median",
       "source": "IndexPE",
       "as_of": "December 2026"
     },
     {
       "key": "news_sentiment",
       "label": "News sentiment",
-      "value": 60.0,
+      "value": 40.0,
       "unit": "",
       "zone": "neutral",
       "score": 50.0,
-      "detail": "Valuations look reasonable, but sentiment breadth is mixed; stay selective and avoid aggressive timing.",
+      "detail": "Valuation and sentiment dashboards offer no fresh directional catalyst; wait for price/volume confirmation before changing exposure.",
       "source": "kilo/ddgs",
       "as_of": ""
     }
   ],
-  "summary": "\"With Nifty 500's P/E at a fair level and market mood swinging towards greed, consider a SIP-only strategy to avoid emotional buying and maximize long-term returns.\"",
+  "summary": "With valuations relatively fair to frothy, longer-term investors should consider SIP-only, as lumpsum investments may miss potential upside in a relatively overvalued and market-overdue environment.",
   "lowest_pe": [
     {
       "symbol": "PFC",
-      "pe": 3.88
+      "pe": 3.93
     },
     {
       "symbol": "RECLTD",
-      "pe": 4.51
+      "pe": 4.53
     },
     {
       "symbol": "HINDPETRO",
@@ -87,71 +87,71 @@
     },
     {
       "symbol": "BPCL",
-      "pe": 4.84
+      "pe": 4.86
     },
     {
       "symbol": "IOC",
-      "pe": 4.92
+      "pe": 4.93
     },
     {
       "symbol": "CHENNPETRO",
-      "pe": 5.56
+      "pe": 5.46
     },
     {
       "symbol": "LICHSGFIN",
-      "pe": 5.61
+      "pe": 5.52
     },
     {
       "symbol": "CANBK",
-      "pe": 5.7
+      "pe": 5.71
     },
     {
       "symbol": "GICRE",
-      "pe": 5.8
+      "pe": 5.78
     },
     {
       "symbol": "J&KBANK",
-      "pe": 6.43
+      "pe": 6.37
     },
     {
       "symbol": "CENTRALBK",
-      "pe": 6.46
+      "pe": 6.51
     },
     {
       "symbol": "ONGC",
-      "pe": 6.53
-    },
-    {
-      "symbol": "CHAMBLFERT",
-      "pe": 6.88
+      "pe": 6.54
     },
     {
       "symbol": "BANKINDIA",
-      "pe": 6.91
+      "pe": 6.78
+    },
+    {
+      "symbol": "CHAMBLFERT",
+      "pe": 6.87
     },
     {
       "symbol": "HUDCO",
-      "pe": 7.27
+      "pe": 7.23
     },
     {
       "symbol": "GESHIP",
-      "pe": 7.28
+      "pe": 7.39
     },
     {
       "symbol": "SCI",
-      "pe": 7.5
+      "pe": 7.47
     },
     {
       "symbol": "COALINDIA",
-      "pe": 7.59
+      "pe": 7.63
     },
     {
       "symbol": "BANKBARODA",
-      "pe": 7.67
+      "pe": 7.69
     },
     {
       "symbol": "NMDC",
-      "pe": 7.68
+      "pe": 7.69
     }
   ],
   "errors": [
