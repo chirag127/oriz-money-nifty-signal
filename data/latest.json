@@ -1,16 +1,16 @@
 {
   "verdict": "HOLD-SIP-ONLY",
-  "verdict_score": 42.5,
+  "verdict_score": 44.7,
   "rationale": "Fully valued — SIP only, hold lumpsum for a better entry.",
-  "ts": "2026-12-28T17:28:15+00:00",
+  "ts": "2026-12-29T15:36:10+00:00",
   "indicators": [
     {
       "key": "nifty500_pe",
       "label": "Nifty 500 PE (breadth)",
-      "value": 22.17,
+      "value": 22.1,
       "unit": "x",
       "zone": "fair",
-      "score": 65.1,
+      "score": 65.7,
       "detail": "vs 23.45 5-yr median",
       "source": "IndexPE",
       "as_of": "December 2026"
@@ -29,18 +29,18 @@
     {
       "key": "mmi",
       "label": "Market Mood (MMI)",
-      "value": 51.87,
+      "value": 45.15,
       "unit": "",
-      "zone": "Greed",
-      "score": 48.1,
+      "zone": "Fear",
+      "score": 54.9,
       "detail": "contrarian: fear = buy, greed = caution",
       "source": "Tickertape MMI",
-      "as_of": "2026-12-28T14:20:01.000Z"
+      "as_of": "2026-12-29T14:20:00.995Z"
     },
     {
       "key": "midcap_pe",
       "label": "Nifty Midcap 100 PE",
-      "value": 27.43,
+      "value": 27.37,
       "unit": "x",
       "zone": "fair",
       "score": null,
@@ -51,7 +51,7 @@
     {
       "key": "smallcap_pe",
       "label": "Nifty Smallcap 100 PE",
-      "value": 35.05,
+      "value": 35.0,
       "unit": "x",
       "zone": "frothy",
       "score": null,
@@ -62,16 +62,16 @@
     {
       "key": "news_sentiment",
       "label": "News sentiment",
-      "value": 40.0,
+      "value": 60.0,
       "unit": "",
       "zone": "neutral",
       "score": 50.0,
-      "detail": "Valuation and sentiment dashboards offer no fresh directional catalyst; wait for price/volume confirmation before changing exposure.",
+      "detail": "Valuations are fair with no clear catalyst; wait for trend confirmation before taking fresh directional exposure.",
       "source": "kilo/ddgs",
       "as_of": ""
     }
   ],
-  "summary": "With valuations relatively fair to frothy, longer-term investors should consider SIP-only, as lumpsum investments may miss potential upside in a relatively overvalued and market-overdue environment.",
+  "summary": "Nifty 500's high PEs, Buffett indicator, and negative MMI sentiment suggest a high valuation, making stocks a hold with caution, steer clear of lumpsum additions.",
   "lowest_pe": [
     {
       "symbol": "PFC",
