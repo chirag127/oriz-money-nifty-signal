@@ -1,16 +1,16 @@
 {
   "verdict": "HOLD-SIP-ONLY",
-  "verdict_score": 44.7,
+  "verdict_score": 46.1,
   "rationale": "Fully valued — SIP only, hold lumpsum for a better entry.",
-  "ts": "2026-12-29T15:36:10+00:00",
+  "ts": "2026-12-30T14:52:22+00:00",
   "indicators": [
     {
       "key": "nifty500_pe",
       "label": "Nifty 500 PE (breadth)",
-      "value": 22.1,
+      "value": 21.9,
       "unit": "x",
       "zone": "fair",
-      "score": 65.7,
+      "score": 67.2,
       "detail": "vs 23.45 5-yr median",
       "source": "IndexPE",
       "as_of": "December 2026"
@@ -29,18 +29,18 @@
     {
       "key": "mmi",
       "label": "Market Mood (MMI)",
-      "value": 45.15,
+      "value": 41.79,
       "unit": "",
       "zone": "Fear",
-      "score": 54.9,
+      "score": 58.2,
       "detail": "contrarian: fear = buy, greed = caution",
       "source": "Tickertape MMI",
-      "as_of": "2026-12-29T14:20:00.995Z"
+      "as_of": "2026-12-30T14:20:01.666Z"
     },
     {
       "key": "midcap_pe",
       "label": "Nifty Midcap 100 PE",
-      "value": 27.37,
+      "value": 27.13,
       "unit": "x",
       "zone": "fair",
       "score": null,
@@ -51,7 +51,7 @@
     {
       "key": "smallcap_pe",
       "label": "Nifty Smallcap 100 PE",
-      "value": 35.0,
+      "value": 34.33,
       "unit": "x",
       "zone": "frothy",
       "score": null,
@@ -66,12 +66,12 @@
       "unit": "",
       "zone": "neutral",
       "score": 50.0,
-      "detail": "Valuations are fair with no clear catalyst; wait for trend confirmation before taking fresh directional exposure.",
+      "detail": "Valuations near long-term average; avoid aggressive timing, accumulate gradually.",
       "source": "kilo/ddgs",
       "as_of": ""
     }
   ],
-  "summary": "Nifty 500's high PEs, Buffett indicator, and negative MMI sentiment suggest a high valuation, making stocks a hold with caution, steer clear of lumpsum additions.",
+  "summary": "Historically tilted towards growth at inflated valuations, ideally hold out for periods of distress to gauge the market's price discovery capabilities to re-def inevalue opportunities.",
   "lowest_pe": [
     {
       "symbol": "PFC",
