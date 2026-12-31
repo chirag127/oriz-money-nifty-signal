@@ -1,73 +1,77 @@
 {
-  "ts": "2026-12-30T14:52:22+00:00",
+  "ts": "2026-12-31T15:02:28+00:00",
   "stocks": [
     {
       "symbol": "PFC",
-      "pe": 3.93
+      "pe": 3.88
     },
     {
       "symbol": "RECLTD",
-      "pe": 4.53
+      "pe": 4.44
     },
     {
       "symbol": "HINDPETRO",
-      "pe": 4.64
+      "pe": 4.66
     },
     {
       "symbol": "BPCL",
-      "pe": 4.86
+      "pe": 4.91
     },
     {
       "symbol": "IOC",
-      "pe": 4.93
-    },
-    {
-      "symbol": "CHENNPETRO",
-      "pe": 5.46
+      "pe": 4.92
     },
     {
       "symbol": "LICHSGFIN",
-      "pe": 5.52
+      "pe": 5.35
+    },
+    {
+      "symbol": "CHENNPETRO",
+      "pe": 5.55
     },
     {
       "symbol": "CANBK",
-      "pe": 5.71
+      "pe": 5.59
     },
     {
       "symbol": "GICRE",
-      "pe": 5.78
+      "pe": 5.69
     },
     {
       "symbol": "J&KBANK",
-      "pe": 6.37
+      "pe": 6.22
     },
     {
       "symbol": "CENTRALBK",
-      "pe": 6.51
-    },
-    {
-      "symbol": "ONGC",
-      "pe": 6.54
-    },
-    {
-      "symbol": "BANKINDIA",
-      "pe": 6.78
+      "pe": 6.36
     },
     {
       "symbol": "CHAMBLFERT",
-      "pe": 6.87
+      "pe": 6.48
     },
     {
-      "symbol": "HUDCO",
-      "pe": 7.23
+      "symbol": "ONGC",
+      "pe": 6.62
+    },
+    {
+      "symbol": "BANKINDIA",
+      "pe": 6.7
     },
     {
       "symbol": "GESHIP",
-      "pe": 7.39
+      "pe": 7.1
     },
     {
       "symbol": "SCI",
-      "pe": 7.47
+      "pe": 7.23
+    },
+    {
+      "symbol": "HUDCO",
+      "pe": 7.33
+    },
+    {
+      "symbol": "NMDC",
+      "pe": 7.38
     },
     {
       "symbol": "COALINDIA",
@@ -75,11 +79,7 @@
     },
     {
       "symbol": "BANKBARODA",
-      "pe": 7.69
-    },
-    {
-      "symbol": "NMDC",
-      "pe": 7.69
+      "pe": 7.66
     }
   ]
 }
