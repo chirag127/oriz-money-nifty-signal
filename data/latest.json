@@ -1,19 +1,19 @@
 {
   "verdict": "HOLD-SIP-ONLY",
-  "verdict_score": 44.6,
+  "verdict_score": 45.5,
   "rationale": "Fully valued — SIP only, hold lumpsum for a better entry.",
-  "ts": "2026-12-31T15:02:28+00:00",
+  "ts": "2027-01-01T15:33:02+00:00",
   "indicators": [
     {
       "key": "nifty500_pe",
       "label": "Nifty 500 PE (breadth)",
-      "value": 22.17,
+      "value": 22.14,
       "unit": "x",
       "zone": "fair",
-      "score": 65.0,
+      "score": 65.3,
       "detail": "vs 23.44 5-yr median",
       "source": "IndexPE",
-      "as_of": "December 2026"
+      "as_of": "January 2027"
     },
     {
       "key": "buffett",
@@ -29,70 +29,81 @@
     {
       "key": "mmi",
       "label": "Market Mood (MMI)",
-      "value": 43.55,
+      "value": 42.13,
       "unit": "",
       "zone": "Fear",
-      "score": 56.5,
+      "score": 57.9,
       "detail": "contrarian: fear = buy, greed = caution",
       "source": "Tickertape MMI",
-      "as_of": "2026-12-31T14:20:00.709Z"
+      "as_of": "2027-01-01T14:20:00.631Z"
     },
     {
       "key": "midcap_pe",
       "label": "Nifty Midcap 100 PE",
-      "value": 27.52,
+      "value": 27.48,
       "unit": "x",
       "zone": "fair",
       "score": null,
       "detail": "vs 29.34 5-yr median",
       "source": "IndexPE",
-      "as_of": "December 2026"
+      "as_of": "January 2027"
     },
     {
       "key": "smallcap_pe",
       "label": "Nifty Smallcap 100 PE",
-      "value": 34.19,
+      "value": 34.21,
       "unit": "x",
       "zone": "frothy",
       "score": null,
-      "detail": "vs 29.08 5-yr median",
+      "detail": "vs 29.09 5-yr median",
       "source": "IndexPE",
-      "as_of": "December 2026"
+      "as_of": "January 2027"
+    },
+    {
+      "key": "news_sentiment",
+      "label": "News sentiment",
+      "value": 60.0,
+      "unit": "",
+      "zone": "neutral",
+      "score": 50.0,
+      "detail": "Mixed valuation readings and sentiment gauges suggest waiting for clearer directional confirmation.",
+      "source": "kilo/ddgs",
+      "as_of": ""
     }
   ],
-  "summary": "Currently, the market appears overstretched and fearful, making it a better time to invest through Systematic Investment Plans (SIPs) rather than lumpsums.",
+  "summary": "The market is slightly frothy, favoring a long-term SIP-only approach with an attractive buy signal for Indian equities.",
   "lowest_pe": [
     {
       "symbol": "PFC",
-      "pe": 3.88
+      "pe": 3.93
     },
     {
       "symbol": "RECLTD",
-      "pe": 4.44
+      "pe": 4.48
     },
     {
       "symbol": "HINDPETRO",
-      "pe": 4.66
+      "pe": 4.67
     },
     {
       "symbol": "BPCL",
-      "pe": 4.91
+      "pe": 4.9
     },
     {
       "symbol": "IOC",
-      "pe": 4.92
+      "pe": 4.94
     },
     {
       "symbol": "LICHSGFIN",
-      "pe": 5.35
+      "pe": 5.48
     },
     {
       "symbol": "CHENNPETRO",
-      "pe": 5.55
+      "pe": 5.48
     },
     {
       "symbol": "CANBK",
-      "pe": 5.59
+      "pe": 5.55
     },
     {
       "symbol": "GICRE",
@@ -100,47 +111,47 @@
     },
     {
       "symbol": "J&KBANK",
-      "pe": 6.22
+      "pe": 6.19
     },
     {
       "symbol": "CENTRALBK",
-      "pe": 6.36
+      "pe": 6.42
     },
     {
       "symbol": "CHAMBLFERT",
-      "pe": 6.48
+      "pe": 6.54
     },
     {
       "symbol": "ONGC",
-      "pe": 6.62
+      "pe": 6.55
     },
     {
       "symbol": "BANKINDIA",
-      "pe": 6.7
+      "pe": 6.82
     },
     {
       "symbol": "GESHIP",
-      "pe": 7.1
+      "pe": 7.07
     },
     {
       "symbol": "SCI",
-      "pe": 7.23
-    },
-    {
-      "symbol": "HUDCO",
       "pe": 7.33
     },
     {
-      "symbol": "NMDC",
-      "pe": 7.38
+      "symbol": "HUDCO",
+      "pe": 7.39
     },
     {
-      "symbol": "COALINDIA",
-      "pe": 7.63
+      "symbol": "NMDC",
+      "pe": 7.53
     },
     {
       "symbol": "BANKBARODA",
-      "pe": 7.66
+      "pe": 7.54
+    },
+    {
+      "symbol": "COALINDIA",
+      "pe": 7.67
     }
   ],
   "errors": [
